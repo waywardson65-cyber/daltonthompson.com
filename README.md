@@ -7,6 +7,7 @@ Personal website for **Dalton Thompson** — educational games for learning guit
 - **Home** (`index.html`) — intro and featured content
 - **Games** (`games.html`) — educational music/guitar games
 - **Fret Quest** (`fret-quest.html`) — learn the notes of the guitar fretboard
+- **Chord Crafter** (`chord-crafter.html`) — build, name and hear the first eight open chords
 - **Blog** (`blog.html`) — posts (coming soon)
 - **About** (`about.html`) — about Dalton
 
@@ -19,6 +20,7 @@ Personal website for **Dalton Thompson** — educational games for learning guit
 ├── blog.html
 ├── about.html
 ├── fret-quest.html      # the fretboard game
+├── chord-crafter.html   # the chord game
 ├── CNAME                # custom domain
 ├── assets/
 │   └── css/

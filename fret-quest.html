@@ -524,23 +524,16 @@ function mark(board, s, f, cls, text){
 var SAVE_KEY = 'fretquest:v1';
 var progress = { done: {} };
 
+/* saved in the browser; storage can be blocked (private windows), so never let it break the game */
 function saveProgress(){
-  try{
-    if(window.storage && window.storage.set){
-      window.storage.set(SAVE_KEY, JSON.stringify(progress)).catch(function(){});
-    }
-  }catch(e){}
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(progress)); }catch(e){}
 }
 function loadProgress(){
   try{
-    if(window.storage && window.storage.get){
-      return window.storage.get(SAVE_KEY).then(function(r){
-        if(r && r.value){ progress = JSON.parse(r.value) || { done:{} }; }
-        if(!progress.done) progress.done = {};
-      }).catch(function(){});
-    }
-  }catch(e){}
-  return Promise.resolve();
+    var raw = localStorage.getItem(SAVE_KEY);
+    if(raw){ progress = JSON.parse(raw) || { done:{} }; }
+  }catch(e){ progress = { done:{} }; }
+  if(!progress || !progress.done) progress = { done:{} };
 }
 
 /* ============ screens ============ */
@@ -883,7 +876,17 @@ document.getElementById('btnNext').addEventListener('click', function(){
 });
 document.getElementById('btnExplore').addEventListener('click', openExplore);
 document.getElementById('btnExploreBack').addEventListener('click', function(){ renderMap(); show('map'); });
+/* two taps to reset, so one stray tap can't wipe saved progress */
+var resetArmed = false, resetTimer = 0;
 document.getElementById('btnReset').addEventListener('click', function(){
+  var b = this;
+  if(!resetArmed){
+    resetArmed = true; b.textContent = 'Tap again to reset';
+    resetTimer = setTimeout(function(){ resetArmed = false; b.textContent = 'Reset progress'; }, 3000);
+    return;
+  }
+  clearTimeout(resetTimer);
+  resetArmed = false; b.textContent = 'Reset progress';
   progress = { done: {} }; saveProgress(); renderMap();
 });
 
@@ -893,9 +896,9 @@ document.getElementById('btnReset').addEventListener('click', function(){
   showOpenNames(b);
 })();
 
+loadProgress();
 renderMap();
 show('map');
-loadProgress().then(renderMap, renderMap);
 
 })();
 </script>

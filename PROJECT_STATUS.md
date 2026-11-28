@@ -14,8 +14,8 @@ Focus: educational games for learning guitar and music theory, plus a blog.
 | Domain | `daltonthompson.com` |
 | GitHub repo | `waywardson65-cyber/daltonthompson.com` (public) |
 | Default branch | `main` |
-| Existing game | **Fret Quest** — learn guitar fretboard notes |
-| Game file | `fret-quest.html` (self-contained; in-repo copy) |
+| Games | **Fret Quest** (`fret-quest.html`) — fretboard notes · **Chord Crafter** (`chord-crafter.html`) — open chords + major/minor ear training |
+| Game files | Self-contained HTML, no build step; both games save progress to the browser's `localStorage` |
 
 ## Hosting
 
@@ -53,7 +53,9 @@ Focus: educational games for learning guitar and music theory, plus a blog.
 
 - [ ] Fill in Dalton's real bio on `about.html` (marked with a `TODO`)
 - [ ] Add first blog post
-- [ ] Build more games (scales, chords, rhythm, theory)
+- [x] Chord Crafter (chords game) built and linked from `games.html` — **not yet deployed**
+- [x] Fixed Fret Quest progress saving (it used an API that only exists in Claude artifacts, so it never saved on the live site) — **not yet deployed**
+- [ ] Build more games (scales, rhythm, theory)
 
 ## How to redeploy
 
