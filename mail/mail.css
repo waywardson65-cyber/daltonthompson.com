@@ -1,0 +1,133 @@
+/* Dalton's web inbox — builds on ../assets/css/style.css */
+
+.mail-main { padding: 32px 0 56px; min-height: 60vh; }
+.mail-main .container { position: relative; }
+
+.mail-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  margin: 0 0 18px;
+}
+
+.mail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+}
+.mail-narrow { max-width: 440px; margin: 24px auto; }
+.mail-empty { text-align: center; color: var(--muted); }
+.mail-note { margin-top: 14px; font-size: 0.9rem; }
+
+/* Forms */
+.mail-form { display: grid; gap: 14px; margin-top: 12px; }
+.mail-form label { display: grid; gap: 6px; font-weight: 600; }
+.mail-form input {
+  font: inherit;
+  padding: 11px 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+.mail-form input:focus { outline: none; border-color: var(--accent); }
+.mail-form button { justify-self: start; cursor: pointer; font: inherit; font-weight: 700; }
+.mail-error {
+  background: #fdecea;
+  color: #8c1d18;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.mail-logout { position: absolute; right: 24px; top: 10px; }
+.link-btn {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--muted); text-decoration: underline;
+}
+.link-btn:hover { color: var(--accent); }
+
+/* Tabs */
+.mail-tabs { display: flex; gap: 6px; margin: 0 0 16px; flex-wrap: wrap; }
+.mail-tabs a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+}
+.mail-tabs a:hover { border-color: var(--accent); color: var(--ink); }
+.mail-tabs a.active { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+.mail-count {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Message list */
+.mail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.mail-list li + li { border-top: 1px solid var(--border); }
+.mail-list a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  padding: 14px 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.mail-list a:hover { background: #fdf6ec; }
+.mail-from { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail-date { color: var(--muted); font-size: 0.9rem; text-align: right; white-space: nowrap; }
+.mail-subject { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail-preview {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.92rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.mail-list li.unread a { border-left: 5px solid var(--accent); padding-left: 15px; }
+.mail-list li.unread .mail-from,
+.mail-list li.unread .mail-subject { font-weight: 800; }
+
+/* Reader */
+.mail-back { margin: 0 0 12px; }
+.mail-back a { color: var(--muted); font-weight: 600; text-decoration: none; }
+.mail-back a:hover { color: var(--accent); }
+.mail-reader { padding: 0; overflow: hidden; }
+.mail-head { padding: 22px 24px 16px; border-bottom: 1px solid var(--border); }
+.mail-subject-big { font-size: 1.5rem; line-height: 1.25; margin: 0 0 10px; overflow-wrap: anywhere; }
+.mail-meta { margin-bottom: 14px; overflow-wrap: anywhere; }
+.mail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.mail-actions form { margin: 0; }
+.btn-small { padding: 6px 14px; font-size: 0.9rem; cursor: pointer; font-family: inherit; }
+.btn-danger:hover { border-color: #b3261e; color: #b3261e; }
+
+.mail-frame { display: block; width: 100%; height: 60vh; border: 0; background: #fff; }
+
+.mail-attachments { border-top: 1px solid var(--border); padding: 14px 24px 18px; }
+.mail-attachments h2 { font-size: 1rem; margin: 0 0 8px; }
+.mail-attachments ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.mail-attachments a { color: var(--accent-dark); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .mail-logout { position: static; text-align: right; margin-bottom: 8px; }
+  .mail-list a { padding: 12px 14px; }
+  .mail-head { padding: 18px 16px 14px; }
+}

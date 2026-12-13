@@ -10,3 +10,8 @@ node_modules/
 
 # Logs
 *.log
+
+# Mail inbox: secrets and private data never go in this public repo
+mail/private/config.php
+mail/private/storage/
+mail/private/sessions/

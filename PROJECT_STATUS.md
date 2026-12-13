@@ -28,7 +28,7 @@ Focus: educational games for learning guitar and music theory, plus a blog.
 | SFTP user | `hragent` (password supplied by Barry at deploy time) |
 | Web root (SFTP view) | `/` — the account is **chrooted** to the daltonthompson.com web root |
 | Server doc-root path | `/home/users/web/b2682/moo.barrythompson` (internal; not visible over SFTP) |
-| PHP / MySQL / Perl | 8.4.7 / 5.7 / 5.8.8 — unused, the site is static |
+| PHP / MySQL / Perl | 8.4.7 / 5.7 / 5.8.8 — PHP + MySQL used by `mail/` only; rest of the site is static |
 
 ### Deploy gotchas (IMPORTANT)
 
@@ -48,6 +48,20 @@ Focus: educational games for learning guitar and music theory, plus a blog.
 - [x] Copied Fret Quest into the repo and linked it
 - [x] Deployed to `daltonthompson.com` via SFTP — **verified live** (origin + Cloudflare)
 - [x] Backed up the existing web root (742 files) before touching anything
+
+## Mail inbox (`/mail/`) 📬
+
+Added a private, read-only web inbox for Dalton, fed by the Mail Guardian agent
+(`C:\Scripts\Dalton`) — see README "Mail". Status: **built, not yet deployed.**
+
+- [ ] Create MySQL DB in FatCow panel, import `mail/private/schema.sql`
+- [ ] Fill `db_*` in `mail/private/config.php` (git-ignored) and upload it
+- [ ] Upload `mail/`, `robots.txt` and the 4 pages with the new "Mail" nav link
+- [ ] Run `mail/setup.php`; confirm `mail/private/config.php` → 403
+- [ ] `python agent.py --test-ingest` from the PC
+
+Deploy rule: upload only `mail/` and changed files. Never delete anything else in
+the web root, and never upload over `mail/private/storage/` or `sessions/`.
 
 ## Pending ⏳
 

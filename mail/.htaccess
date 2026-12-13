@@ -1,0 +1,13 @@
+# Dalton's web inbox
+DirectoryIndex index.php
+
+# Never serve docs/SQL/sample files from here.
+<FilesMatch "\.(sql|md|bak|log)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

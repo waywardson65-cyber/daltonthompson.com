@@ -1,0 +1,9 @@
+# Config, sessions, stored attachments and the schema live here.
+# Nothing in this folder may be served to browsers.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>
